@@ -1,49 +1,40 @@
+* { box-sizing: border-box; }
 body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    max-width: 600px;
-    margin: auto;
-  }
-#quoteDisplay{
-    padding: 2%;
-    background-color:antiquewhite;
-    text-align: center;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin-bottom: 2%;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.55; color: #1f2937; background: #f6f7f9;
+  padding: 32px 20px 48px; max-width: 640px; margin: auto;
 }
-
-
-  input {
-    margin: 5px 0;
-    padding: 8px;
-    width: calc(100% - 20px);
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  button {
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-bottom: 1%;
-  }
-  button:hover {
-    background-color: #45a049;
-  }
-  select{
-    background-color:#ccc;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-bottom: 1%;
-    width: 50%;
-  }
-  #added-quote{
-    display: none;
-  }
+h1 { font-size: 1.9rem; margin: 0 0 20px; }
+h2 { font-size: 1.25rem; margin: 32px 0 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#quoteDisplay {
+  min-height: 96px; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: #fff7e8; text-align: center; font-size: 1.1rem;
+  border: 1px solid #e5d5b8; border-radius: 12px; margin-bottom: 16px;
+}
+input[type="text"], select {
+  margin: 5px 0; padding: 10px 12px; width: 100%;
+  border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1f2937;
+  font: inherit;
+}
+select { width: auto; min-width: 180px; margin-left: 8px; cursor: pointer; }
+button {
+  background: #2e7d32; color: #fff; border: none; padding: 10px 20px;
+  cursor: pointer; border-radius: 8px; margin: 4px 0; font: inherit;
+  transition: background .2s ease, transform .1s ease;
+}
+button:hover { background: #256528; }
+button:active { transform: translateY(1px); }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #93c5fd; outline-offset: 2px;
+}
+#exportQuotes { background: #334155; }
+#exportQuotes:hover { background: #1e293b; }
+label[for="importFile"] { display: block; margin-top: 20px; font-weight: 600; }
+input[type="file"] { margin-top: 6px; max-width: 100%; }
+#added-quote { display: none; }
+@media (max-width: 520px) {
+  body { padding: 24px 16px 40px; }
+  select { width: 100%; margin-left: 0; }
+  button { width: 100%; }
+}

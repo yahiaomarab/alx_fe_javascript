@@ -8,15 +8,18 @@
 </head>
 <body>
   <h1>Dynamic Quote Generator</h1>
-  <div id="quoteDisplay">Click the button to display a random quote.</div>
+  <div id="quoteDisplay" aria-live="polite">Click the button to display a random quote.</div>
   <button id="newQuote">Show New Quote</button>
-  <select id="categoryFilter" >
+  <label class="sr-only" for="categoryFilter">Filter by category</label>
+  <select id="categoryFilter">
     <option value="All categories">All categories</option>
   </select>
 
   <h2>Add a New Quote</h2>
   <div>
+    <label class="sr-only" for="newQuoteText">New quote</label>
     <input id="newQuoteText" type="text" placeholder="Enter a new quote" />
+    <label class="sr-only" for="newQuoteCategory">Quote category</label>
     <input id="newQuoteCategory" type="text" placeholder="Enter quote category" />
     <button id="addQuote">Add Quote</button>
   </div>
@@ -27,6 +30,7 @@
   <button id="exportQuotes">Export Quotes to JSON</button>
 
   <!-- Import File Input -->
+  <label for="importFile">Import quotes from JSON</label>
   <input type="file" id="importFile" accept=".json" />
 
   <script src="script.js"></script>

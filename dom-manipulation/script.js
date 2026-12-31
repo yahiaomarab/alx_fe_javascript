@@ -13,9 +13,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoriesSelection = document.getElementById("categoryFilter");
 
   // Load quotes from localStorage
+  const starterQuotes = [
+    { text: "The best way to predict the future is to invent it.", category: "Inspiration" },
+    { text: "Code is like humor. When you have to explain it, it\u2019s bad.", category: "Programming" },
+    { text: "First, solve the problem. Then, write the code.", category: "Programming" },
+  ];
+
   function loadQuotes() {
-    const storedQuotes = JSON.parse(localStorage.getItem("quotes") || "[]");
-    quotes = storedQuotes; // Load quotes into the array
+    try {
+      const storedQuotes = JSON.parse(localStorage.getItem("quotes") || "[]");
+      quotes = Array.isArray(storedQuotes) ? storedQuotes : [];
+    } catch {
+      quotes = [];
+    }
+    if (quotes.length === 0) quotes = [...starterQuotes];
   }
 
   // Populate categories dropdown
@@ -45,13 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const filteredQuotes = filterQuotes();
 
     if (filteredQuotes.length === 0) {
-      quoteDisplay.innerHTML = "No quotes available for this category.";
+      quoteDisplay.textContent = "No quotes available for this category.";
       return;
     }
 
     const randomIndex = Math.floor(Math.random() * filteredQuotes.length);
     const randomQuote = filteredQuotes[randomIndex];
-    quoteDisplay.innerHTML = `"${randomQuote.text}" - ${randomQuote.category}`;
+    quoteDisplay.textContent = `\u201C${randomQuote.text}\u201D \u2014 ${randomQuote.category}`;
   }
 
   // Add a new quote
@@ -106,16 +117,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 
   // Import quotes from a JSON file
   function importFromJsonFile(event) {
+    if (!event.target.files[0]) return;
     const fileReader = new FileReader();
     fileReader.onload = function (event) {
       try {
         const importedQuotes = JSON.parse(event.target.result);
-        if (Array.isArray(importedQuotes)) {
-          quotes.push(...importedQuotes); // Add imported quotes to the existing quotes array
+        const validQuotes = Array.isArray(importedQuotes)
+          ? importedQuotes.filter((q) => q && typeof q.text === "string" && typeof q.category === "string")
+          : [];
+        if (validQuotes.length > 0) {
+          quotes.push(...validQuotes);
           saveQuotes(); // Save updated quotes to localStorage
           populateCategories(); // Update categories in the dropdown
           alert("Quotes imported successfully!");
@@ -165,9 +181,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         saveQuotes();
         populateCategories(); // Ensure categories are updated after sync
-        alert("Quotes synced with server!");
+        console.log("Quotes synced with server.");
       } else {
-        alert("No new data from the server.");
+        console.log("No new data from the server.");
       }
     });
   }
